@@ -1,0 +1,252 @@
+// =======================
+// 1) Tema atual
+// =======================
+@theme: light; // mude para "dark" para usar o tema escuro
+
+
+// =======================
+// 2) Paletas de tema
+// =======================
+
+.light-theme() when (@theme = light) {
+  @bg-color:      #f2f2f2;
+  @text-color:    #000;
+  @card-bg:       #ccc;
+  @card-border:   #000;
+
+  @button-bg:     #000;
+  @button-text:   #fff;
+  @button-hover:  #181818;
+}
+
+.dark-theme() when (@theme = dark) {
+  @bg-color:      #050505;
+  @text-color:    #f5f5f5;
+  @card-bg:       #1f1f1f;
+  @card-border:   #f5f5f5;
+
+  @button-bg:     #f5f5f5;
+  @button-text:   #000;
+  @button-hover:  #d0d0d0;
+}
+
+// Aplica o tema escolhido (define as variáveis acima)
+.apply-theme() {
+  .light-theme();
+  .dark-theme();
+}
+.apply-theme();
+
+
+// =======================
+// 3) Outras variáveis gerais
+// =======================
+
+@font-main: 'Roboco', sans-serif;
+
+@color-magreza: rgb(42, 42, 248);
+@color-normal: rgb(10, 126, 10);
+@color-sobrepeso: rgb(255, 60, 0);
+@color-obesidade: rgb(218, 0, 102);
+@color-obesidade-grave: rgb(161, 3, 3);
+
+@border-radius: 10px;
+@border-radius-sm: 4px;
+
+@border-width: 2px;
+@border-width-sm: 1px;
+
+@container-width: 500px;
+@container-width-mobile: 200px;
+
+@font-size-base: 20px;
+@font-size-small: 15px;
+
+@btn-height: 45px;
+@btn-height-mobile: 28px;
+
+@gap-large: 50px;
+@gap-mobile: 30px;
+
+@break-mobile: 700px;
+
+
+// =======================
+// 4) Estilos usando variáveis de tema
+// =======================
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: @font-main;
+}
+
+body {
+  background-color: @bg-color;
+  color: @text-color;
+}
+
+h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  margin-top: 60px;
+  margin-bottom: 25px;
+  font-size: 30px;
+}
+
+h3 {
+  margin-bottom: 60px;
+  font-size: 17px;
+}
+
+// Textos padrão
+label,
+p {
+  font-size: @font-size-base;
+}
+
+.container {
+  background-color: @card-bg;
+  width: @container-width;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  margin: 0 auto;
+  border-radius: @border-radius;
+  padding: 60px;
+  border: @border-width solid @card-border;
+}
+
+.calculadora {
+  display: flex;
+  flex-direction: column;
+  gap: @gap-large;
+  align-items: center;
+  text-align: left;
+  width: 97%;
+}
+
+.campo {
+  outline: none;
+  border: @border-width solid @card-border;
+  border-radius: @border-radius-sm;
+  height: 35px;
+  font-size: @font-size-base;
+  padding: 3px 6px;
+  width: 100%;
+  background-color: lighten(@card-bg, 5%);
+  color: @text-color;
+}
+
+.botao {
+  margin-top: 50px;
+  padding: 5px 6px 5px;
+  height: @btn-height;
+  border-radius: @border-radius-sm;
+  outline: none;
+  border: @border-width solid @card-border;
+  background-color: @button-bg;
+  color: @button-text;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: @button-hover;
+  }
+}
+
+.input-box {
+  width: 100%;
+}
+
+.input-field {
+  margin-top: 6px;
+}
+
+.imc {
+  margin-bottom: 15px;
+}
+
+.resultado {
+  border: @border-width solid @card-border;
+  display: block;
+  padding: 20px;
+  border-radius: @border-radius-sm;
+  background-color: lighten(@card-bg, 3%);
+}
+
+// Estados de IMC
+.magreza   { color: @color-magreza; }
+.normal    { color: @color-normal; }
+.sobrepeso { color: @color-sobrepeso; }
+.obesidade { color: @color-obesidade; }
+.obesidade-grave { color: @color-obesidade-grave; }
+
+
+// =======================
+// 5) Responsivo
+// =======================
+
+@media (max-width: @break-mobile) {
+  h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    margin-top: 50px;
+  }
+
+  h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+
+  h3 {
+    margin-bottom: 30px;
+    font-size: 13px;
+  }
+
+  .container {
+    width: @container-width-mobile;
+    text-align: center;
+    position: absolute;
+    flex-direction: column;
+    border-radius: 0;
+    padding: 0;
+    top: 50%;
+    left: 50%;
+  }
+
+  .calculadora {
+    gap: @gap-mobile;
+    width: 93%;
+  }
+
+  .campo {
+    font-size: @font-size-small;
+    height: 18px;
+    border: @border-width-sm solid @card-border;
+  }
+
+  label,
+  p {
+    font-size: @font-size-small;
+  }
+
+  .botao {
+    font-size: 13px;
+    margin-top: 30px;
+    height: @btn-height-mobile;
+    border: @border-width-sm solid @card-border;
+    padding: 4px 6px 5px;
+  }
+
+  .resultado {
+    margin-bottom: 18px;
+  }
+}
